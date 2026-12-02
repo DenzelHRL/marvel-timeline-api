@@ -78,6 +78,7 @@ export class PersonagensController{
         roles: ['ADMIN'],
         permissions: ['personagens:criar'],
     })
+    @ApiBearerAuth()
     async criar(
         @Body(new ValidationPipe({
             transform: true,
@@ -104,6 +105,7 @@ export class PersonagensController{
         roles: ['ADMIN'],
         permissions: ['personagens:editar'],
     })
+    @ApiBearerAuth()
     async atualizar(
         @Param('id', new ParseUUIDPipe()) id: string, 
         @Body(new ValidationPipe({
@@ -134,6 +136,7 @@ export class PersonagensAdminController{
         roles: ['ADMIN'],
         permissions: ['personagens:editar'],
     })
+    @ApiBearerAuth()
     async buscar(@Param('id', new ParseUUIDPipe()) id: string): Promise<PersonagemRespostaDto>{
         return await this.personagensService.adminBuscar(id);
     }

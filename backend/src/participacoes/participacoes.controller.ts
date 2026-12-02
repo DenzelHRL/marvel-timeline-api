@@ -4,7 +4,7 @@ import { CriarParticipacaoDto } from './dto/participacao.criar.dto';
 import { ListarParticipacoesEmObrasDto } from './dto/participacao.listar-participacao.dto';
 import { Authorize } from '../acesso/autorizacao.decorators';
 import { AtualizarParticipacaoDto } from './dto/participacao.atualizar.dto';
-import { ApiTags, ApiOperation, ApiOkResponse, ApiCreatedResponse, ApiNoContentResponse, ApiBadRequestResponse, ApiUnauthorizedResponse, ApiForbiddenResponse, ApiNotFoundResponse, ApiConflictResponse, ApiInternalServerErrorResponse, ApiExtraModels, getSchemaPath } from '@nestjs/swagger';
+import { ApiTags, ApiOperation, ApiOkResponse, ApiCreatedResponse, ApiNoContentResponse, ApiBadRequestResponse, ApiUnauthorizedResponse, ApiForbiddenResponse, ApiNotFoundResponse, ApiConflictResponse, ApiInternalServerErrorResponse, ApiExtraModels, getSchemaPath, ApiBearerAuth } from '@nestjs/swagger';
 import { ParticipacaoRespostaDto } from './dto/participacao.resposta.dto';
 
 @Controller()
@@ -91,6 +91,7 @@ export class ParticipacaoController{
         roles: ['ADMIN'],
         permissions: ['participacoes:editar'],
     })
+    @ApiBearerAuth()
     async criarParticipacao(
         @Param('obraId', new ParseUUIDPipe()) obraId: string, 
         @Body(new ValidationPipe({
@@ -117,6 +118,7 @@ export class ParticipacaoController{
         roles: ['ADMIN'],
         permissions: ['participacoes:editar'],
     })
+    @ApiBearerAuth()
     async atualizarParticipacao(
         @Param('id', new ParseUUIDPipe()) id: string, 
         @Body(new ValidationPipe({
@@ -144,6 +146,7 @@ export class ParticipacaoController{
         roles: ['ADMIN'],
         permissions: ['participacoes:editar'],
     })
+    @ApiBearerAuth()
     async deletarParticipacao(@Param('id', new ParseUUIDPipe()) id: string): Promise<void>{
         await this.participacaoService.remover(id);
     }
