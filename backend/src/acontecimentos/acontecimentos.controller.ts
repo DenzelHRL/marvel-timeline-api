@@ -92,6 +92,7 @@ export class AcontecimentosController{
         roles: ['ADMIN'],
         permissions: ['acontecimentos:criar'],
     })
+    @ApiBearerAuth()
     async criarEvento(
         @Param('obraId', new ParseUUIDPipe()) obraId: string,
         @Body(
@@ -122,6 +123,7 @@ export class AcontecimentosController{
         roles: ['ADMIN'],
         permissions: ['acontecimentos:editar'],
     })
+    @ApiBearerAuth()
     async editarEvento(
         @Param('id', new ParseUUIDPipe()) id: string,
         @Body(
@@ -151,6 +153,7 @@ export class AcontecimentosController{
         roles: ['ADMIN'],
         permissions: ['acontecimentos:editar'],
     })
+    @ApiBearerAuth()
     @HttpCode(HttpStatus.NO_CONTENT)
     async removerEvento(@Param('id', new ParseUUIDPipe()) id: string){
         await this.service.removerEvento(id);
@@ -206,6 +209,7 @@ export class AcontecimentosController{
         roles: ['ADMIN'],
         permissions: ['acontecimentos:editar'],
     })
+    @ApiBearerAuth()
     async associarPersonagens(
         @Param('id', new ParseUUIDPipe()) id: string,
         @Body('personagemId', new ParseUUIDPipe()) personagemId: string
@@ -227,6 +231,7 @@ export class AcontecimentosController{
         roles: ['ADMIN'],
         permissions: ['acontecimentos:editar'],
     })
+    @ApiBearerAuth()
     @HttpCode(HttpStatus.NO_CONTENT)
     async retirarAssociacao(
         @Param('id', new ParseUUIDPipe()) id: string, 
